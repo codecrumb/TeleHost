@@ -31,6 +31,7 @@
       display: inline-block; padding: 12px 22px; font-size: 0.95rem; font-weight: 600; border-radius: 10px;
       text-decoration: none; text-align: center; border: 1px solid #444; color: #ddd; background: transparent;
     }
+    .btn[hidden] { display: none; }
     .btn:hover { border-color: #aaa; color: #fff; }
     .btn.primary { background: #fff; color: #000; border-color: #fff; }
     .btn.primary:hover { background: #e8e8e8; }
@@ -50,6 +51,7 @@
     <div class="note">Only continue if you trust whoever sent you this link. Never enter passwords or payment details on a page you were sent unexpectedly. The page opens in a restricted sandbox: it cannot read this site's data, but it can still show you anything it likes.</div>
     <div class="actions">
       <a class="btn primary" href="?open=1" rel="noopener noreferrer">Open the page</a>
+      <a class="btn" id="download" href="#" hidden>Download instead</a>
       <a class="btn" href="/">Go to homepage</a>
     </div>
   </main>
@@ -58,6 +60,11 @@
     (function () {
       document.getElementById('host').textContent = location.hostname;
       document.getElementById('host2').textContent = location.hostname;
+      // /v/<id>~<tag>.html -> the plain /file/<id>.html link, which always downloads HTML.
+      var name = location.pathname.split('/').pop();
+      var dl = document.getElementById('download');
+      dl.href = '/file/' + name.split('.')[0].split('~')[0] + '.' + name.split('.').pop();
+      dl.hidden = false;
     })();
   </script>
 </body>
